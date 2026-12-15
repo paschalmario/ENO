@@ -2,7 +2,14 @@ import { useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { usePageMotion } from "@/hooks/use-eno-motion";
 import { pageHead } from "@/lib/eno-data";
-import { FinalCTA, PageHead, Partners, Workshops } from "@/components/eno-ui";
+import {
+  FinalCTA,
+  PageHead,
+  Partners,
+  PastEvents,
+  SectionHeading,
+  Workshops,
+} from "@/components/eno-ui";
 
 export const Route = createFileRoute("/workshops")({
   head: () =>
@@ -24,12 +31,18 @@ function WorkshopPage() {
       </PageHead>
       <section className="sec" style={{ paddingTop: 20 }}>
         <div className="wrap">
-          <h2 style={{ fontSize: 34, marginBottom: 10 }}>UPCOMING &amp; PAST WORKSHOPS</h2>
+          <h2 style={{ fontSize: 34, marginBottom: 10 }}>WHAT WE RUN</h2>
           <p style={{ color: "var(--mute)", marginBottom: 26, fontSize: 14 }}>
-            [Workshop dates and upcoming / past status placeholders]
+            Get in touch for upcoming dates.
           </p>
           <Workshops grid />
           <Partners />
+        </div>
+      </section>
+      <section className="sec band-mint">
+        <div className="wrap">
+          <SectionHeading eyebrow="Already happened" title="RECENTLY, AT A SOCIETY NEAR YOU." />
+          <PastEvents />
         </div>
       </section>
       <FinalCTA />

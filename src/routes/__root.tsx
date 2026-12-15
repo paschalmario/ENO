@@ -21,7 +21,11 @@ const preloaderGate = `try{if(sessionStorage.getItem('eno-visited')||matchMedia(
 function NotFoundComponent() {
   return (
     <div className="wrap phead" style={{ textAlign: "center", maxWidth: 560 }}>
-      <Placeholder label="Eno’s mascot" />
+      <Placeholder
+        label="The Eno Art Class mascot"
+        className="contain"
+        src="/images/brand/mascot-sticker.webp"
+      />
       <h1 style={{ marginTop: 28 }}>404</h1>
       <p style={{ margin: "14px auto 28px" }}>
         This page doesn’t exist or has moved. Let’s get you back to the first chapter.

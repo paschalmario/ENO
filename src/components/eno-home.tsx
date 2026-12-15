@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { usePageMotion } from "@/hooks/use-eno-motion";
-import { drawingStages, syllabus, workshops } from "@/lib/eno-data";
+import { drawingStages, posterStrip, syllabus } from "@/lib/eno-data";
 import {
   INTRO_TEMPO,
   introReady,
@@ -594,13 +594,20 @@ export function Home() {
               <div className="hp hp1">
                 <div className="hp-in">
                   <span className="pidx">01 / ENO’S WORLD</span>
-                  <Placeholder label="Eno illustration" detail="Original artwork to come" />
+                  <Placeholder
+                    label="Tea Party, an illustration by Eno"
+                    src="/images/artwork/tea-party.webp"
+                  />
                 </div>
               </div>
               <div className="hp hp2">
                 <div className="hp-in">
                   <span className="pidx">02 / A LITTLE IMAGINATION</span>
-                  <Placeholder label="Manga illustration" detail="Original artwork to come" />
+                  <Placeholder
+                    label="Knight and Horse, an illustration by Eno"
+                    src="/images/artwork/knight-and-horse.webp"
+                    focus="50% 22%"
+                  />
                 </div>
               </div>
               <div className="sfx" aria-hidden="true">
@@ -608,7 +615,10 @@ export function Home() {
               </div>
               <div className="hp hp3">
                 <div className="hp-in">
-                  <Placeholder label="Eno’s mascot" detail="Original mascot to come" />
+                  <Placeholder
+                    label="The Eno Art Class mascot"
+                    src="/images/brand/mascot-avatar.webp"
+                  />
                 </div>
               </div>
             </div>
@@ -639,9 +649,9 @@ export function Home() {
       <div className="ptk" aria-label="Workshop posters">
         <div className="tk-track" data-dur="60" data-dir="-1">
           {[0, 1, 2, 3].flatMap((n) =>
-            workshops.map((w) => (
-              <div className="pmini" key={`${n}-${w.title}`}>
-                <Placeholder label={`${w.title} poster`} />
+            posterStrip.map((p) => (
+              <div className="pmini" key={`${n}-${p.label}`}>
+                <Placeholder label={p.label} src={p.src} />
               </div>
             )),
           )}
@@ -718,7 +728,11 @@ export function Home() {
       <section className="sec">
         <div className="wrap meet">
           <div className="portrait" data-float="">
-            <Placeholder label="Eno Haro portrait" />
+            <Placeholder
+              label="The Eno Art Class mascot"
+              detail="A portrait of Eno is still to come"
+              src="/images/brand/mascot-avatar.webp"
+            />
           </div>
           <div>
             <span className="eb">06 / The artist behind the class</span>

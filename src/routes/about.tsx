@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { usePageMotion } from "@/hooks/use-eno-motion";
-import { enoInstagramUrl, pageHead } from "@/lib/eno-data";
+import { classMoments, enoInstagramUrl, pageHead } from "@/lib/eno-data";
 import { FinalCTA, PageHead, Placeholder } from "@/components/eno-ui";
 
 export const Route = createFileRoute("/about")({
@@ -26,7 +26,12 @@ function About() {
       <section className="sec" style={{ paddingTop: 20 }}>
         <div className="wrap">
           <div className="story">
-            <Placeholder label="Eno Haro portrait" data-float="" />
+            <Placeholder
+              label="The Eno Art Class mascot"
+              detail="A portrait of Eno is still to come"
+              src="/images/brand/mascot-avatar.webp"
+              data-float=""
+            />
             <div>
               <span className="eb">Imagine • Challenge • Draw</span>
               <h2 data-wipe="">
@@ -65,11 +70,15 @@ function About() {
                 <ArrowUpRight className="ic" aria-hidden="true" />
               </Link>
             </div>
-            <Placeholder label="Eno teaching a class" data-float="" />
+            <Placeholder
+              label="Eno teaching a live demo, projected on the big screen"
+              src="/images/class-photos/live-demo-projected.webp"
+              data-float=""
+            />
           </div>
           <div className="photos">
-            {[1, 2, 3].map((i) => (
-              <Placeholder key={i} label={`Class photo ${i}`} data-rv={[-4, 3, -2][i - 1]} />
+            {classMoments.map((m, i) => (
+              <Placeholder key={m.src} label={m.label} src={m.src} data-rv={[-4, 3, -2][i] ?? 0} />
             ))}
           </div>
         </div>

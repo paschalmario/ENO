@@ -56,22 +56,399 @@ export const workshopFormat = (w: Workshop) =>
       : "In-person group workshop";
 
 export const artworks = [
-  { title: "Illustration 01", category: "Eno’s work", medium: "[Medium placeholder]" },
-  { title: "Illustration 02", category: "Eno’s work", medium: "[Medium placeholder]" },
-  { title: "Illustration 03", category: "Eno’s work", medium: "[Medium placeholder]" },
   {
-    title: "Five-minute drawing 01",
-    category: "Student work",
-    medium: "[Student name placeholder]",
+    title: "Knight and Horse",
+    category: "Eno’s work",
+    medium: "Ink on paper",
+    src: "/images/artwork/knight-and-horse.webp",
   },
   {
-    title: "Five-minute drawing 02",
-    category: "Student work",
-    medium: "[Student name placeholder]",
+    title: "Stained Glass Lady",
+    category: "Eno’s work",
+    medium: "Ink and colour pencil",
+    src: "/images/artwork/stained-glass-lady.webp",
   },
-  { title: "Workshop in London", category: "Class moments", medium: "[Venue placeholder]" },
+  {
+    title: "Tea Party",
+    category: "Eno’s work",
+    medium: "Ink and colour pencil",
+    src: "/images/artwork/tea-party.webp",
+  },
+  {
+    title: "Action Panels",
+    category: "Student work",
+    medium: "Student drawing, pencil",
+    src: "/images/student-work/sketch-manga-action.webp",
+  },
+  {
+    title: "Spider-Man Panels",
+    category: "Student work",
+    medium: "Student drawing, pencil",
+    src: "/images/student-work/sketch-spiderman-panels.webp",
+  },
+  {
+    title: "Character Portrait",
+    category: "Student work",
+    medium: "Student drawing, pencil",
+    src: "/images/student-work/sketch-boy-with-glasses.webp",
+  },
+  {
+    title: "Head Angles Study",
+    category: "Student work",
+    medium: "Class exercise, pencil",
+    src: "/images/student-work/practice-head-angles.webp",
+  },
+  {
+    title: "Faces Sketchbook",
+    category: "Student work",
+    medium: "Class exercise, pencil",
+    src: "/images/student-work/practice-faces-sketchbook.webp",
+  },
+  {
+    title: "The Whole Table",
+    category: "Class moments",
+    medium: "A workshop’s drawings, laid out",
+    src: "/images/student-work/work-spread-on-table.webp",
+  },
+  {
+    title: "Sheets and Sketchbooks",
+    category: "Class moments",
+    medium: "End of a workshop",
+    src: "/images/student-work/work-sheets-on-table.webp",
+  },
+  {
+    title: "Mid-Session",
+    category: "Class moments",
+    medium: "Sketchbooks in progress",
+    src: "/images/class-photos/sketchbooks-close-up.webp",
+  },
+  {
+    title: "Pencils Down",
+    category: "Class moments",
+    medium: "A table between exercises",
+    src: "/images/class-photos/drawings-on-the-table.webp",
+  },
+  {
+    title: "Five Minutes In",
+    category: "Class moments",
+    medium: "Drawing together",
+    src: "/images/class-photos/hands-drawing.webp",
+  },
+  {
+    title: "Expressions on Screen",
+    category: "Class moments",
+    medium: "A live teaching demo",
+    src: "/images/class-photos/expression-sheet-on-screen.webp",
+  },
+  {
+    title: "Under the Camera",
+    category: "Class moments",
+    medium: "Eno drawing live",
+    src: "/images/class-photos/drawing-under-the-camera.webp",
+  },
+  {
+    title: "Head Proportions",
+    category: "Class moments",
+    medium: "A teaching demo",
+    src: "/images/class-photos/teaching-head-proportions.webp",
+  },
+  {
+    title: "Rough Sketch, Big Screen",
+    category: "Class moments",
+    medium: "Drawing on a tablet, projected",
+    src: "/images/class-photos/tablet-demo-on-screen.webp",
+  },
 ];
 export const artworkFilters = ["All", "Eno’s work", "Student work", "Class moments"];
+
+/* The three 6-month courses, transcribed from Eno’s course outline posters.
+   Kept as text rather than pictures of text so it reads on a phone and in search. */
+export const courseCertificate = "After completion, you’ll be rewarded with a certificate!";
+
+export const courses = [
+  {
+    slug: "basic-manga-anime",
+    title: "Basic Manga & Anime Illustration Course",
+    level: "Beginner-friendly",
+    length: "6 months",
+    summary:
+      "Start at the beginning. Six months from your first facial features to a finished short manga.",
+    poster: "/images/courses/basic-manga-anime-outline.webp",
+    outline: [
+      {
+        month: 1,
+        theme: "Fundamental",
+        topics: ["Facial features", "Heads / different angles", "Hair", "Expression"],
+      },
+      {
+        month: 2,
+        theme: "Figure",
+        topics: ["Anatomy", "Poses / figure", "Action / dynamic poses", "Exam"],
+      },
+      {
+        month: 3,
+        theme: "Illustration 1",
+        topics: [
+          "Introduction to illustration",
+          "Lineart techniques",
+          "Perspective",
+          "Concept art",
+        ],
+      },
+      {
+        month: 4,
+        theme: "Illustration 2",
+        topics: ["Chibi", "Clothing / materials", "Composition studies", "Fanart (exam)"],
+      },
+      {
+        month: 5,
+        theme: "Manga 1",
+        topics: [
+          "Introduction to manga",
+          "Character design",
+          "Environmental / background studies",
+          "Art-style research",
+        ],
+      },
+      {
+        month: 6,
+        theme: "Manga 2",
+        topics: [
+          "Storytelling / panelling",
+          "Inking techniques",
+          "Effects and texture",
+          "Exam (1–3 page manga)",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "manga-masterclass",
+    title: "Eno’s Manga Masterclass",
+    level: "Intermediate–advanced",
+    length: "6 months",
+    summary:
+      "For artists who can already draw. Six months from research and world building to a printed, finished project.",
+    poster: "/images/courses/manga-masterclass-outline.webp",
+    outline: [
+      {
+        month: 1,
+        theme: "Introduction",
+        topics: [
+          "Manga breakdown / techniques",
+          "Understanding cultures",
+          "Adapting to art styles",
+          "Manga illustration",
+        ],
+      },
+      {
+        month: 2,
+        theme: "Inspiration",
+        topics: [
+          "Genre research",
+          "Movie / shows breakdown",
+          "Aesthetic research",
+          "Exam (presentation)",
+        ],
+      },
+      {
+        month: 3,
+        theme: "Brainstorming",
+        topics: [
+          "Storytelling & writing",
+          "Moodboard and inspiration",
+          "Visual research",
+          "Character design",
+        ],
+      },
+      {
+        month: 4,
+        theme: "Creating",
+        topics: ["Sketching and brainstorming", "Cover art", "Fanart", "Project review"],
+      },
+      {
+        month: 5,
+        theme: "Environment",
+        topics: [
+          "World building",
+          "Perspective studies",
+          "Composition & panelling",
+          "Project review",
+        ],
+      },
+      {
+        month: 6,
+        theme: "Finishing",
+        topics: ["Merchandising", "Printing", "Final polish", "Course review"],
+      },
+    ],
+  },
+  {
+    slug: "illustration-masterclass",
+    title: "Eno’s Illustration Masterclass",
+    level: "Intermediate–advanced",
+    length: "6 months",
+    summary:
+      "Colour, light and finish. Six months of rendering, composition and building a style that is yours.",
+    poster: "/images/courses/illustration-masterclass-outline.webp",
+    outline: [
+      {
+        month: 1,
+        theme: "Introduction",
+        topics: [
+          "Understanding the software",
+          "Colour theory",
+          "Painting materials and texture",
+          "Portrait",
+        ],
+      },
+      {
+        month: 2,
+        theme: "Inspiration",
+        topics: [
+          "Rendering techniques",
+          "Aesthetic research",
+          "Black and white study",
+          "Mood and shadow",
+        ],
+      },
+      {
+        month: 3,
+        theme: "Brainstorming",
+        topics: [
+          "Environment and background",
+          "Moodboard and inspiration",
+          "Texture and gradient map",
+          "Landscape",
+        ],
+      },
+      {
+        month: 4,
+        theme: "Creating",
+        topics: ["Themes", "Colour theory 2", "Visual research", "Composition"],
+      },
+      {
+        month: 5,
+        theme: "Environment",
+        topics: ["Principles of design", "Art-style rendering", "Composition 2", "Project"],
+      },
+      {
+        month: 6,
+        theme: "Finishing",
+        topics: ["Novelty goods", "Filters and finishing", "Fanart", "Course review"],
+      },
+    ],
+  },
+];
+export type Course = (typeof courses)[number];
+
+/* Prices from the pricing poster. */
+export const pricing = {
+  note: "4 weekly classes a month. All classes are 90 minutes.",
+  includes: [
+    "Beginner-friendly",
+    "Manga & anime illustration",
+    "Online recorded lessons",
+    "Personalised feedback",
+  ],
+  plans: [
+    {
+      type: "Group class",
+      blurb: "Learn alongside a small group.",
+      rates: [
+        { location: "Online", monthly: "£75", session: "£18.75" },
+        { location: "In person", monthly: "£80", session: "£20" },
+      ],
+    },
+    {
+      type: "1-to-1 class",
+      blurb: "The whole session, built around you.",
+      featured: true,
+      rates: [
+        { location: "Online", monthly: "£90", session: "£22.50" },
+        { location: "In person", monthly: "£100", session: "£25" },
+      ],
+    },
+  ],
+};
+
+/* The five-minute exercise cards: a drawing on the front, the room it was drawn
+   in on the back. No student faces — those are still awaiting permission. */
+export const studentShowcase = [
+  {
+    drawing: "/images/student-work/sketch-manga-action.webp",
+    moment: "/images/class-photos/hands-drawing.webp",
+    caption: "Action panels",
+  },
+  {
+    drawing: "/images/student-work/sketch-boy-with-glasses.webp",
+    moment: "/images/class-photos/sketchbooks-close-up.webp",
+    caption: "Character portrait",
+  },
+  {
+    drawing: "/images/student-work/practice-head-angles.webp",
+    moment: "/images/class-photos/drawings-on-the-table.webp",
+    caption: "Head angles",
+  },
+  {
+    drawing: "/images/student-work/sketch-spiderman-panels.webp",
+    moment: "/images/student-work/work-spread-on-table.webp",
+    caption: "Spider-Man panels",
+  },
+];
+
+/* The scrolling strip under the hero: real posters, handouts and artwork. */
+export const posterStrip = [
+  {
+    src: "/images/events/kcl-character-design-workshop.webp",
+    label: "Character Design Workshop poster",
+  },
+  { src: "/images/artwork/stained-glass-lady.webp", label: "Stained Glass Lady" },
+  { src: "/images/events/short-class-exercise.webp", label: "Short class exercise handout" },
+  { src: "/images/student-work/sketch-manga-action.webp", label: "Student action panels" },
+  { src: "/images/artwork/knight-and-horse.webp", label: "Knight and Horse" },
+  { src: "/images/student-work/practice-faces-sketchbook.webp", label: "Faces practice sheet" },
+  {
+    src: "/images/class-photos/expression-sheet-on-screen.webp",
+    label: "Expression sheet on the big screen",
+  },
+];
+
+/* Class photographs cleared for the site: drawings, hands and screens only.
+   Anything showing a student’s face is held back until Eno confirms permission. */
+export const classMoments = [
+  {
+    src: "/images/class-photos/drawing-under-the-camera.webp",
+    label: "Eno drawing live under the document camera",
+  },
+  { src: "/images/class-photos/hands-drawing.webp", label: "Drawing together in a workshop" },
+  {
+    src: "/images/class-photos/teaching-head-proportions.webp",
+    label: "Teaching head proportions on the big screen",
+  },
+];
+
+/* The class-card toggles speak in "1-to-1"/"Group" and "Online"/"In person";
+   the pricing poster speaks in "1-to-1 class"/"Group class". Bridge the two. */
+export const rateFor = (type: string, location: string) =>
+  pricing.plans
+    .find((plan) => plan.type.startsWith(type))
+    ?.rates.find((r) => r.location === location);
+
+export const pastEvents = [
+  {
+    title: "Character Design Workshop",
+    partner: "KCL Anime & Manga Society",
+    venue: "K1N427, KCL Strand Campus",
+    date: "26 Nov",
+    time: "6–8pm",
+    price: "Free",
+    description:
+      "A free, beginner-friendly character design workshop, run with the KCL Anime & Manga Society.",
+    poster: "/images/events/kcl-character-design-workshop.webp",
+  },
+];
+export type PastEvent = (typeof pastEvents)[number];
 
 export const classTypes = ["1-to-1", "Group"] as const;
 export const classLocations = ["Online", "In person"] as const;

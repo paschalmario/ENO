@@ -102,7 +102,11 @@ function Collaborate() {
                   Your collaboration enquiry has been saved for Eno. Thanks for sharing a little
                   imagination.
                 </p>
-                <Placeholder label="Eno’s mascot" />
+                <Placeholder
+                  label="The Eno Art Class mascot"
+                  className="contain"
+                  src="/images/brand/mascot-sticker.webp"
+                />
                 <button
                   className="btn mag"
                   type="button"

@@ -348,6 +348,14 @@ main {
   object-position: 50% 50%;
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* a cut-out sticker needs room and a ground, not a crop */
+.ph.has-img.contain {
+  background: var(--mint);
+}
+.ph.has-img.contain img {
+  object-fit: contain;
+  padding: 18px;
+}
 /* artwork panels ease in a touch when pointed at */
 [data-cursor="art"]:hover .ph.has-img img {
   transform: scale(1.06);
@@ -1717,6 +1725,256 @@ main {
   html.has-cur a,
   html.has-cur button {
     cursor: none;
+  }
+}
+
+/* courses */
+.courses {
+  display: grid;
+  gap: 26px;
+}
+.course {
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  box-shadow: var(--sh);
+  padding: 28px;
+}
+.course-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.course-top h3 {
+  font-size: clamp(26px, 3.2vw, 38px);
+  margin: 12px 0 8px;
+}
+.course-top p {
+  max-width: 54ch;
+  color: var(--mute);
+  margin: 0;
+}
+.course-len {
+  font-family: var(--disp);
+  font-size: 26px;
+  background: var(--mint);
+  border: 2px solid var(--ink);
+  padding: 6px 14px;
+  white-space: nowrap;
+}
+.course-months {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.course-months > li {
+  border-top: 2px solid var(--ink);
+  padding-top: 12px;
+}
+.cm-no {
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.cm-no em {
+  display: block;
+  font-style: normal;
+  font-family: var(--hand);
+  font-size: 19px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--teal);
+}
+.course-months ul {
+  margin: 10px 0 0;
+  padding-left: 16px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--mute);
+}
+.course-cert {
+  margin: 24px 0 0;
+  font-family: var(--hand);
+  font-size: 20px;
+  color: var(--ink);
+}
+/* pricing */
+.price-note {
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.plan {
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  box-shadow: var(--sh);
+  padding: 26px;
+}
+.plan.featured {
+  background: var(--mint);
+}
+.plan h3 {
+  font-size: 30px;
+  margin: 0;
+}
+.plan-blurb {
+  color: var(--mute);
+  margin: 6px 0 20px;
+  font-size: 15px;
+}
+.plan.featured .plan-blurb {
+  color: oklch(0.36 0.04 164);
+}
+.rate {
+  border-top: 2px solid var(--ink);
+  padding: 14px 0 4px;
+}
+.rate-where {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.rate strong {
+  display: block;
+  font-family: var(--disp);
+  font-size: 46px;
+  line-height: 1.1;
+}
+.rate strong small {
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  margin-left: 6px;
+}
+.rate-session {
+  font-size: 13px;
+  color: var(--mute);
+}
+.plan.featured .rate-session {
+  color: oklch(0.36 0.04 164);
+}
+.includes {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.includes li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.includes .ic {
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+/* past events */
+.events {
+  display: grid;
+  gap: 26px;
+}
+.event {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 28px;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  box-shadow: var(--sh);
+  padding: 26px;
+  align-items: start;
+}
+.event-poster {
+  border: 2px solid var(--ink);
+  overflow: hidden;
+}
+.event-poster .ph {
+  min-height: 380px;
+  height: 100%;
+}
+/* a poster is artwork in its own right: show all of it, don't crop to fill */
+.event-poster .ph.contain {
+  background: var(--paper);
+}
+.event-poster .ph.contain img {
+  padding: 0;
+}
+.event-body h3 {
+  font-size: clamp(28px, 3.4vw, 42px);
+  margin: 12px 0 4px;
+}
+.event-with {
+  font-family: var(--hand);
+  font-size: 21px;
+  color: var(--teal);
+  margin: 0 0 14px;
+}
+.event-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin: 22px 0 0;
+}
+.event-meta dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.event-meta dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+/* the mascot mark in the wordmark */
+.wm-mark {
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+@media (max-width: 900px) {
+  .course-months {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .event {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wm-mark {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (max-width: 560px) {
+  .course-months {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .event-meta {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 /* responsive */

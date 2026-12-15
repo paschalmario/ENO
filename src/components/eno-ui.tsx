@@ -18,8 +18,14 @@ import {
   classCards,
   classLocations,
   classTypes,
+  courseCertificate,
+  courses,
+  pastEvents,
+  pricing,
+  rateFor,
   faqs,
   instagramUrl,
+  studentShowcase,
   syllabus,
   workshopFilters,
   workshopFormat,
@@ -338,34 +344,37 @@ export function ClassCards() {
         />
       </div>
       <div className="cls-grid" ref={grid}>
-        {classCards.map((card, i) => (
-          <div className="ccard" key={card.title} data-rv={i ? 2 : -2}>
-            <span className="eb">
-              {type} · {location === "Online" ? "Online" : "London"} · {card.tag}
-            </span>
-            <h3>{card.title}</h3>
-            <p>{card.description}</p>
-            <ul>
-              {card.topics.map((t) => (
-                <li key={t}>
-                  <Check className="ic" aria-hidden="true" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <div className="cmeta">
-              <span>
-                <strong>[£XX]</strong>Price placeholder
+        {classCards.map((card, i) => {
+          const rate = rateFor(type, location);
+          return (
+            <div className="ccard" key={card.title} data-rv={i ? 2 : -2}>
+              <span className="eb">
+                {type} · {location === "Online" ? "Online" : "London"} · {card.tag}
               </span>
-              <span>
-                [Duration placeholder]
-                <br />
-                {type === "Group" ? "Small group learning" : "Personal guidance"}
-              </span>
+              <h3>{card.title}</h3>
+              <p>{card.description}</p>
+              <ul>
+                {card.topics.map((t) => (
+                  <li key={t}>
+                    <Check className="ic" aria-hidden="true" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <div className="cmeta">
+                <span>
+                  <strong>{rate?.monthly}</strong>per month
+                </span>
+                <span>
+                  {rate?.session} per session
+                  <br />
+                  {type === "Group" ? "Small group learning" : "Personal guidance"}
+                </span>
+              </div>
+              <BookButton label="Book via form" />
             </div>
-            <BookButton label="Book via form" />
-          </div>
-        ))}
+          );
+        })}
       </div>
     </>
   );
@@ -586,7 +595,7 @@ export function Gallery({ grid = false }: { grid?: boolean }) {
             {...(grid ? { "data-rv": i % 2 ? 3 : -3 } : {})}
             onClick={() => setOpen(i)}
           >
-            <Placeholder label={a.title} />
+            <Placeholder label={a.title} src={a.src} />
             <span className="gcap">
               <span>{a.title}</span>
               <span>
@@ -606,7 +615,7 @@ export function Gallery({ grid = false }: { grid?: boolean }) {
         {current && (
           <>
             <div ref={art}>
-              <Placeholder label={current.title} />
+              <Placeholder label={current.title} src={current.src} />
             </div>
             <div className="lbrow">
               <div>
@@ -645,29 +654,146 @@ export function Students() {
   const [flipped, setFlipped] = useState<number[]>([]);
   return (
     <div className="stus">
-      {[1, 2, 3, 4].map((i) => {
+      {studentShowcase.map((s, i) => {
         const on = flipped.includes(i);
         return (
           <button
             type="button"
-            key={i}
+            key={s.caption}
             className={`stu${on ? " on" : ""}`}
             data-rv={i % 2 ? -4 : 4}
             aria-pressed={on}
-            aria-label={`Student ${i}: flip between drawing and photo`}
+            aria-label={`${s.caption}: flip between the drawing and the class it came from`}
             onClick={() => setFlipped((v) => (on ? v.filter((n) => n !== i) : [...v, i]))}
           >
             <span className="stu-in">
               <span className="stu-f">
-                <Placeholder label={`Student drawing ${i}`} detail="Draw anything in 5 minutes" />
+                <Placeholder
+                  label={s.caption}
+                  detail="Draw anything in 5 minutes"
+                  src={s.drawing}
+                />
               </span>
               <span className="stu-b">
-                <Placeholder label="Student photo" detail="[Student first name placeholder]" />
+                <Placeholder label="In the room" detail="Where it was drawn" src={s.moment} />
               </span>
             </span>
           </button>
         );
       })}
+    </div>
+  );
+}
+
+/* ---------- courses, pricing and past events ---------- */
+
+export function Courses() {
+  return (
+    <div className="courses">
+      {courses.map((course, i) => (
+        <article className="course" key={course.slug} data-rv={i % 2 ? 2 : -2}>
+          <header className="course-top">
+            <div>
+              <span className="tag">{course.level}</span>
+              <h3>{course.title}</h3>
+              <p>{course.summary}</p>
+            </div>
+            <span className="course-len">{course.length}</span>
+          </header>
+          <ol className="course-months">
+            {course.outline.map((m) => (
+              <li key={m.month}>
+                <span className="cm-no">
+                  Month {m.month}
+                  <em>{m.theme}</em>
+                </span>
+                <ul>
+                  {m.topics.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+          <p className="course-cert">{courseCertificate}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+export function Pricing() {
+  return (
+    <div className="pricing">
+      <p className="price-note">{pricing.note}</p>
+      <div className="plans">
+        {pricing.plans.map((plan) => (
+          <div
+            className={`plan${"featured" in plan && plan.featured ? " featured" : ""}`}
+            key={plan.type}
+            data-rv={0}
+          >
+            <h3>{plan.type}</h3>
+            <p className="plan-blurb">{plan.blurb}</p>
+            {plan.rates.map((rate) => (
+              <div className="rate" key={rate.location}>
+                <span className="rate-where">{rate.location}</span>
+                <strong>
+                  {rate.monthly}
+                  <small>/ month</small>
+                </strong>
+                <span className="rate-session">{rate.session} per session</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <ul className="includes">
+        {pricing.includes.map((item) => (
+          <li key={item}>
+            <Check className="ic" aria-hidden="true" />
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function PastEvents() {
+  return (
+    <div className="events">
+      {pastEvents.map((event) => (
+        <article className="event" key={event.title} data-rv={-2}>
+          <div className="event-poster">
+            <Placeholder label={`${event.title} poster`} className="contain" src={event.poster} />
+          </div>
+          <div className="event-body">
+            <span className="tag">Past event</span>
+            <h3>{event.title}</h3>
+            <p className="event-with">with {event.partner}</p>
+            <p>{event.description}</p>
+            <dl className="event-meta">
+              <div>
+                <dt>Date</dt>
+                <dd>{event.date}</dd>
+              </div>
+              <div>
+                <dt>Time</dt>
+                <dd>{event.time}</dd>
+              </div>
+              <div>
+                <dt>Where</dt>
+                <dd>{event.venue}</dd>
+              </div>
+              <div>
+                <dt>Entry</dt>
+                <dd>{event.price}</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      ))}
     </div>
   );
 }

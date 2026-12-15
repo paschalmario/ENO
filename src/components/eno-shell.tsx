@@ -5,7 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BookButton } from "./eno-ui";
-import { instagramUrl, nav } from "@/lib/eno-data";
+import { enoInstagramUrl, instagramUrl, nav } from "@/lib/eno-data";
 import {
   INTRO_HOLD,
   INTRO_TEMPO,
@@ -23,11 +23,12 @@ const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLa
 export function Wordmark() {
   return (
     <span className="wm">
+      <img className="wm-mark" src="/images/brand/mascot-avatar.webp" alt="" aria-hidden="true" />
       <span className="wm-main">ENO</span>
       <span className="wm-side">
         ART
         <br />
-        CLASS<small>[LOGO PLACEHOLDER]</small>
+        CLASS
       </span>
     </span>
   );
@@ -381,6 +382,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <div className="flinks">
               <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
                 Instagram @enoartclass
+                <ArrowUpRight className="ic" style={{ width: 14, height: 14 }} aria-hidden="true" />
+              </a>
+              <a href={enoInstagramUrl} target="_blank" rel="noopener noreferrer">
+                Eno’s own art @enoharo
                 <ArrowUpRight className="ic" style={{ width: 14, height: 14 }} aria-hidden="true" />
               </a>
               <span>[Email placeholder]</span>
