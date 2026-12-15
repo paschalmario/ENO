@@ -6,7 +6,16 @@ import Lenis from "lenis";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BookButton } from "./eno-ui";
 import { instagramUrl, nav } from "@/lib/eno-data";
-import { lockScroll, markIntroReady, motionState, reducedMotion, registerGsap } from "@/lib/motion";
+import {
+  INTRO_HOLD,
+  INTRO_TEMPO,
+  fontsSettled,
+  lockScroll,
+  markIntroReady,
+  motionState,
+  reducedMotion,
+  registerGsap,
+} from "@/lib/motion";
 
 // useLayoutEffect warns during server rendering; use it only in the browser.
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -69,36 +78,89 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
     // Preloader: shown once per browser session (an inline script in the
     // document head hides it straight away for return visits).
-    const finish = () => {
+    //
+    // Hands the page over to the hero intro. Called part-way through the panel
+    // lifting, so the hero is already in motion as it is uncovered instead of
+    // appearing first and then starting.
+    const reveal = () => {
       try {
         sessionStorage.setItem("eno-visited", "1");
       } catch {
         /* storage can be unavailable; the preloader just shows again */
       }
       motionState.firstLoad = false;
-      setPreloaderDone(true);
       markIntroReady();
     };
     const preEl = pre.current;
     if (preEl && !reduced && getComputedStyle(preEl).display !== "none") {
-      gsap
-        .timeline({ onComplete: finish })
+      // Nothing may scroll behind the panel: a reload keeps the browser's old
+      // scroll position, which would otherwise start the intro half way down
+      // the page with its scroll-linked parts already past.
+      const restoration = history.scrollRestoration;
+      history.scrollRestoration = "manual";
+      window.scrollTo(0, 0);
+      lockScroll(true);
+
+      const exit = gsap
+        .timeline({
+          paused: true,
+          onComplete: () => {
+            // The panel is fully clipped away by now and no longer hit-tests, so
+            // the node can be dropped whenever the browser has a spare frame.
+            // React's commit then never competes with the hero intro.
+            const drop = () => setPreloaderDone(true);
+            if (typeof requestIdleCallback === "function")
+              requestIdleCallback(drop, { timeout: 3000 });
+            else gsap.delayedCall(2.5, drop);
+          },
+        })
+        .to(preEl, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.7, ease: "power4.inOut" })
+        // The panel collapses upwards, so the headline is the last thing it
+        // uncovers. Hand over just before it clears: the hero intro's opening
+        // tick happens under the panel and the headline starts dropping the
+        // moment it is visible, with no beat of still page in between.
+        .add(() => {
+          lockScroll(false);
+          reveal();
+        }, 0.58);
+      exit.timeScale(INTRO_TEMPO);
+
+      // The rays turn for as long as the panel is up. Kept off the timeline so
+      // the length of the spin never decides when the page opens.
+      const rays = gsap.to(preEl.querySelector(".prays"), {
+        rotation: 34,
+        duration: 3.6 / INTRO_TEMPO,
+        ease: "none",
+      });
+
+      const enter = gsap
+        .timeline({
+          // Hold the panel until the display fonts have settled, so the headline
+          // never re-flows underneath the animation.
+          onComplete: () => void fontsSettled().then(() => exit.play()),
+        })
         .from(preEl.querySelectorAll(".mi"), {
           yPercent: 110,
           rotation: 6,
-          stagger: 0.08,
-          duration: 0.6,
-          ease: "back.out(2)",
+          stagger: 0.14,
+          duration: 0.8,
+          ease: "back.out(1.9)",
         })
-        .from(preEl.querySelector("p"), { autoAlpha: 0, y: 10, duration: 0.3 }, "-=.2")
-        .to(preEl.querySelector(".prays"), { rotation: 30, duration: 1.6, ease: "none" }, 0)
-        .to(
-          preEl,
-          { clipPath: "inset(0% 0% 100% 0%)", duration: 0.6, ease: "power4.inOut" },
-          "+=.3",
-        );
+        .from(preEl.querySelector("p"), { autoAlpha: 0, y: 12, duration: 0.45 }, "-=.28")
+        // An empty tween: the stacked wordmark sits for a beat before the wipe.
+        .to({}, { duration: INTRO_HOLD });
+      enter.timeScale(INTRO_TEMPO);
+
+      cleanups.push(() => {
+        history.scrollRestoration = restoration;
+        rays.kill();
+        enter.kill();
+        exit.kill();
+        lockScroll(false);
+      });
     } else {
-      finish();
+      reveal();
+      setPreloaderDone(true);
     }
 
     // Custom cursor and magnetic buttons on mouse-driven screens.

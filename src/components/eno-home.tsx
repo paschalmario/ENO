@@ -6,6 +6,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { usePageMotion } from "@/hooks/use-eno-motion";
 import { drawingStages, syllabus, workshops } from "@/lib/eno-data";
 import {
+  INTRO_TEMPO,
   introReady,
   pageIsCovered,
   reducedMotion,
@@ -275,24 +276,30 @@ export function Home() {
       )
       .to(".sfx span", { x: 4, duration: 0.05, repeat: 5, yoyo: true, ease: "none" })
       .from(".hbot", { autoAlpha: 0, duration: 0.6 }, "-=.4");
-    if (pageIsCovered()) introReady.then(() => intro.play());
-    else intro.progress(1);
-    gsap.to(".hcall", {
-      y: -9,
-      duration: 1.8,
-      ease: "sine.inOut",
-      yoyo: true,
-      repeat: -1,
-      delay: 2,
-    });
-    gsap.to(".sfx span", {
-      rotation: "+=4",
-      duration: 0.9,
-      ease: "sine.inOut",
-      yoyo: true,
-      repeat: -1,
-      delay: 2.2,
-    });
+    // Scaled by the same tempo as the preloader, so the two stay in step and the
+    // whole opening retunes from one place.
+    intro.timeScale(INTRO_TEMPO);
+
+    /* the speech bubble and the SFX keep breathing once the intro has landed */
+    const idle = () => {
+      gsap.to(".hcall", { y: -9, duration: 1.8, ease: "sine.inOut", yoyo: true, repeat: -1 });
+      gsap.to(".sfx span", {
+        rotation: "+=4",
+        duration: 0.9,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+      });
+    };
+    intro.eventCallback("onComplete", idle);
+    if (pageIsCovered()) {
+      introReady.then(() => intro.play());
+    } else {
+      // No preloader to wait for: show the hero settled and start the idle loops,
+      // since progress(1) does not fire the timeline's onComplete.
+      intro.progress(1);
+      idle();
+    }
 
     /* hero scroll-out: panels drift apart at different speeds */
     gsap
@@ -353,10 +360,22 @@ export function Home() {
     const skews = tracks.map((t) => gsap.quickTo(t, "skewX", { duration: 0.4, ease: "power3" }));
     let boost = 0;
     let direction = 1;
+    // Skewing a track is a repaint of a very wide element, so only write when the
+    // value actually moves. Between scrolls this costs nothing at all.
+    let lastScale = 1;
+    let lastSkew = 0;
     const tick = () => {
-      boost *= 0.93;
-      loops.forEach((l) => l.timeScale(direction * (1 + boost)));
-      skews.forEach((s) => s(-direction * Math.min(boost * 3, 12)));
+      boost = boost < 0.002 ? 0 : boost * 0.93;
+      const scale = direction * (1 + boost);
+      if (scale !== lastScale) {
+        lastScale = scale;
+        loops.forEach((l) => l.timeScale(scale));
+      }
+      const skew = -direction * Math.min(boost * 3, 12);
+      if (skew !== lastSkew) {
+        lastSkew = skew;
+        skews.forEach((s) => s(skew));
+      }
     };
     gsap.ticker.add(tick);
     off.push(() => gsap.ticker.remove(tick));

@@ -5,7 +5,9 @@ import {
   QUERIES,
   ctaFx,
   floatsFx,
+  fontsSettled,
   footerFx,
+  introReady,
   pageHeadFx,
   registerGsap,
   revealsFx,
@@ -42,12 +44,19 @@ export function usePageMotion(ref: RefObject<HTMLElement | null>, build?: Builde
       },
       scope,
     );
-    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    // A refresh re-measures every trigger on the page, which forces a synchronous
+    // layout. Do it once, after the fonts have settled and the intro has been
+    // handed over, so that cost never lands in the middle of an entrance
+    // animation. The timeout is a backstop in case the intro never resolves.
     let alive = true;
-    document.fonts?.ready.then(() => alive && ScrollTrigger.refresh());
+    void Promise.race([
+      Promise.all([fontsSettled(), introReady]),
+      new Promise((resolve) => window.setTimeout(resolve, 4000)),
+    ]).then(() => {
+      if (alive) ScrollTrigger.refresh();
+    });
     return () => {
       alive = false;
-      cancelAnimationFrame(frame);
       mm.revert();
     };
     // Built once per page mount; `build` only reads refs.

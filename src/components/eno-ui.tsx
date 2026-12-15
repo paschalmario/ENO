@@ -51,8 +51,32 @@ export function Placeholder({
   label,
   detail = "Original image placeholder",
   className = "",
+  src,
+  focus,
   ...rest
-}: { label: string; detail?: string } & HTMLAttributes<HTMLDivElement>) {
+}: {
+  label: string;
+  detail?: string;
+  /** Path to the real image under `public/`, e.g. "/media/class-01.jpg". While
+   *  this is absent the labelled placeholder is shown instead, so supplying
+   *  original media is the only thing needed to fill a slot. */
+  src?: string;
+  /** Where to favour the crop, as a CSS object-position, e.g. "50% 25%" to keep
+   *  faces in frame on a tall panel. */
+  focus?: string;
+} & HTMLAttributes<HTMLDivElement>) {
+  if (src)
+    return (
+      <div className={`ph has-img ${className}`} {...rest}>
+        <img
+          src={src}
+          alt={label}
+          loading="lazy"
+          decoding="async"
+          {...(focus ? { style: { objectPosition: focus } } : {})}
+        />
+      </div>
+    );
   return (
     <div className={`ph ${className}`} role="img" aria-label={`${label} — placeholder`} {...rest}>
       <ImageIcon className="ic" aria-hidden="true" />

@@ -21,13 +21,34 @@ export const motionState: {
   wipeActive: boolean;
 } = { lenis: null, firstLoad: true, wipeActive: false };
 
-// Resolves when the preloader has finished (or straight away when there is none),
-// so the hero intro never plays behind it.
+// Playback speed of the opening sequence: the preloader and the hero intro that
+// follows it. 1 is a brisk pace, lower is slower. Both halves are scaled by this
+// one number, so every beat stretches together and the choreography is preserved
+// — retune the whole opening here rather than by editing individual durations.
+export const INTRO_TEMPO = 0.78;
+
+// How long the wordmark holds, fully stacked, before the panel opens the page.
+export const INTRO_HOLD = 0.55;
+
+// Resolves when the preloader hands the page over (or straight away when there is
+// none), so the hero intro never plays behind it.
 let resolveIntro: () => void = () => {};
 export const introReady = new Promise<void>((resolve) => {
   resolveIntro = resolve;
 });
 export const markIntroReady = () => resolveIntro();
+
+// Resolves once the webfonts have settled, capped so a slow font host can never
+// hold the page. Anton and Gochi Hand re-lay-out the display type when they swap
+// in, so entrance animations wait for this rather than jumping mid-flight.
+export function fontsSettled(cap = 1500): Promise<void> {
+  if (typeof document === "undefined" || !document.fonts) return Promise.resolve();
+  if (document.fonts.status === "loaded") return Promise.resolve();
+  return Promise.race([
+    document.fonts.ready.then(() => undefined),
+    new Promise<void>((resolve) => window.setTimeout(resolve, cap)),
+  ]);
+}
 
 // True when something covers the page as it mounts (the preloader on first load,
 // or the page-turn wipe on navigation), so entrance animations can play unseen
