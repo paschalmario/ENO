@@ -10,7 +10,16 @@ import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, Check, ChevronLeft, ChevronRight, ImageIcon, Plus, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  ImageIcon,
+  Maximize2,
+  Plus,
+  X,
+} from "lucide-react";
 import {
   artworkFilters,
   artworks,
@@ -33,6 +42,7 @@ import {
   type NavPath,
   type Workshop,
 } from "@/lib/eno-data";
+import { onLightboxChange, openLightbox, type Zoomed } from "@/lib/lightbox";
 import { lockScroll, reducedMotion, registerGsap } from "@/lib/motion";
 
 const animate = () => {
@@ -59,6 +69,7 @@ export function Placeholder({
   className = "",
   src,
   focus,
+  zoom = true,
   ...rest
 }: {
   label: string;
@@ -70,6 +81,9 @@ export function Placeholder({
   /** Where to favour the crop, as a CSS object-position, e.g. "50% 25%" to keep
    *  faces in frame on a tall panel. */
   focus?: string;
+  /** Set false where the picture already sits inside a button, so we never nest
+   *  one interactive element inside another. */
+  zoom?: boolean;
 } & HTMLAttributes<HTMLDivElement>) {
   if (src)
     return (
@@ -81,6 +95,17 @@ export function Placeholder({
           decoding="async"
           {...(focus ? { style: { objectPosition: focus } } : {})}
         />
+        {zoom && (
+          <button
+            type="button"
+            className="ph-zoom"
+            data-cursor="art"
+            aria-label={`View ${label} full size`}
+            onClick={() => openLightbox(src, label)}
+          >
+            <Maximize2 className="ic" aria-hidden="true" />
+          </button>
+        )}
       </div>
     );
   return (
@@ -89,6 +114,28 @@ export function Placeholder({
       <span>[{label}]</span>
       <small>{detail}</small>
     </div>
+  );
+}
+
+/* ---------- the lightbox any picture on the site opens into ---------- */
+
+export function Lightbox() {
+  const [shown, setShown] = useState<Zoomed>(null);
+  useEffect(() => onLightboxChange(setShown), []);
+  return (
+    <Modal
+      open={!!shown}
+      onClose={() => setShown(null)}
+      label={shown ? `${shown.label}, full size` : "Image"}
+      wide
+    >
+      {shown && (
+        <figure className="zoomfig">
+          <img src={shown.src} alt={shown.label} />
+          <figcaption>{shown.label}</figcaption>
+        </figure>
+      )}
+    </Modal>
   );
 }
 
@@ -595,7 +642,7 @@ export function Gallery({ grid = false }: { grid?: boolean }) {
             {...(grid ? { "data-rv": i % 2 ? 3 : -3 } : {})}
             onClick={() => setOpen(i)}
           >
-            <Placeholder label={a.title} src={a.src} />
+            <Placeholder label={a.title} src={a.src} zoom={false} />
             <span className="gcap">
               <span>{a.title}</span>
               <span>
@@ -615,7 +662,7 @@ export function Gallery({ grid = false }: { grid?: boolean }) {
         {current && (
           <>
             <div ref={art}>
-              <Placeholder label={current.title} src={current.src} />
+              <Placeholder label={current.title} src={current.src} zoom={false} />
             </div>
             <div className="lbrow">
               <div>
@@ -657,28 +704,45 @@ export function Students() {
       {studentShowcase.map((s, i) => {
         const on = flipped.includes(i);
         return (
-          <button
-            type="button"
-            key={s.caption}
-            className={`stu${on ? " on" : ""}`}
-            data-rv={i % 2 ? -4 : 4}
-            aria-pressed={on}
-            aria-label={`${s.caption}: flip between the drawing and the class it came from`}
-            onClick={() => setFlipped((v) => (on ? v.filter((n) => n !== i) : [...v, i]))}
-          >
-            <span className="stu-in">
-              <span className="stu-f">
-                <Placeholder
-                  label={s.caption}
-                  detail="Draw anything in 5 minutes"
-                  src={s.drawing}
-                />
+          <div className={`stu${on ? " on" : ""}`} key={s.caption} data-rv={i % 2 ? -4 : 4}>
+            <button
+              type="button"
+              className="stu-flip"
+              aria-pressed={on}
+              aria-label={`${s.caption}: flip between the drawing and the class it came from`}
+              onClick={() => setFlipped((v) => (on ? v.filter((n) => n !== i) : [...v, i]))}
+            >
+              <span className="stu-in">
+                <span className="stu-f">
+                  <Placeholder
+                    label={s.caption}
+                    detail="Draw anything in 5 minutes"
+                    src={s.drawing}
+                    zoom={false}
+                  />
+                </span>
+                <span className="stu-b">
+                  <Placeholder
+                    label="In the room"
+                    detail="Where it was drawn"
+                    src={s.moment}
+                    zoom={false}
+                  />
+                </span>
               </span>
-              <span className="stu-b">
-                <Placeholder label="In the room" detail="Where it was drawn" src={s.moment} />
-              </span>
-            </span>
-          </button>
+            </button>
+            {/* The card flips on hover as well as on click, so this always opens the
+                drawing rather than whichever face happens to be showing. */}
+            <button
+              type="button"
+              className="stu-zoom"
+              data-cursor="art"
+              aria-label={`View the drawing ${s.caption} full size`}
+              onClick={() => openLightbox(s.drawing, s.caption)}
+            >
+              <Maximize2 className="ic" aria-hidden="true" />
+            </button>
+          </div>
         );
       })}
     </div>

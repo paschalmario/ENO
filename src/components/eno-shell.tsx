@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { BookButton } from "./eno-ui";
+import { BookButton, Lightbox } from "./eno-ui";
 import { enoInstagramUrl, instagramUrl, nav } from "@/lib/eno-data";
 import {
   INTRO_HOLD,
@@ -406,6 +406,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </i>
       </div>
       <div className="cur" ref={cursor} hidden aria-hidden="true" />
+      <Lightbox />
     </>
   );
 }
